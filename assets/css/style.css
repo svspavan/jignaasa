@@ -1,0 +1,393 @@
+:root {
+  --bg-light: #faf7f2;
+  --bg-dark: #111111;
+  --text-light: #222222;
+  --text-dark: #f5f5f5;
+  --accent: #c27b2f;
+  --accent-soft: #f0e0c5;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #1b1b1b;
+  --border-soft: #e0d6c7;
+  --shadow-soft: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Base */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.light-theme {
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+body.dark-theme {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Header & navbar */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250, 247, 242, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+body.dark-theme .site-header {
+  background: rgba(17, 17, 17, 0.96);
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo a {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.logo .tagline {
+  display: block;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+body.dark-theme .logo .tagline {
+  color: #aaa;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.nav-links a:hover {
+  background-color: var(--accent-soft);
+}
+
+body.dark-theme .nav-links a:hover {
+  background-color: #2a2a2a;
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin-right: 0.75rem;
+}
+
+/* Hero */
+
+.hero {
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.hero h2 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #555;
+}
+
+body.dark-theme .hero h2 {
+  color: #ccc;
+}
+
+.hero p {
+  margin-top: 1rem;
+  color: #555;
+}
+
+body.dark-theme .hero p {
+  color: #ccc;
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.btn.primary {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.btn.secondary {
+  background-color: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Sections */
+
+.section-title {
+  text-align: center;
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+}
+
+.topics {
+  padding: 2rem 1rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.topic-card {
+  background-color: var(--card-bg-light);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.dark-theme .topic-card {
+  background-color: var(--card-bg-dark);
+  border-color: #333;
+}
+
+.topic-card h4 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+.topic-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+body.dark-theme .topic-card p {
+  color: #ccc;
+}
+
+.topic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* Featured */
+
+.featured {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.featured-block {
+  background-color: var(--card-bg-light);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+}
+
+body.dark-theme .featured-block {
+  background-color: var(--card-bg-dark);
+  border-color: #333;
+}
+
+.text-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Page header */
+
+.page-header {
+  max-width: 900px;
+  margin: 2.5rem auto 1.5rem;
+  padding: 0 1rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.4rem;
+}
+
+.page-header p {
+  margin: 0;
+  color: #555;
+}
+
+body.dark-theme .page-header p {
+  color: #ccc;
+}
+
+/* Temple list */
+
+.temple-list {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.temple-card {
+  background-color: var(--card-bg-light);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+}
+
+body.dark-theme .temple-card {
+  background-color: var(--card-bg-dark);
+  border-color: #333;
+}
+
+.temple-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.temple-card h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.temple-card p {
+  margin: 0.25rem 0;
+}
+
+.temple-card .meta {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+body.dark-theme .temple-card .meta {
+  color: #aaa;
+}
+
+/* Content */
+
+.content {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+}
+
+.content h2 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+body.dark-theme .site-footer {
+  border-color: #333;
+  color: #aaa;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* you can later add a mobile menu if you want */
+  }
+}
+
+.latest-updates {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+}
+
+.updates-list {
+  list-style: none;
+  padding: 0;
+}
+
+.updates-list li {
+  background: var(--card-bg-light);
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+body.dark-theme .updates-list li {
+  background: var(--card-bg-dark);
+  border-color: #333;
+}
